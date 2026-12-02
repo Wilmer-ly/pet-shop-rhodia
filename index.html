@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pet Shop Rhodia | Banho e Tosa em Barão Geraldo, Campinas</title>
+<meta name="description" content="Banho e tosa na loja ou na porta da sua casa, ração, acessórios e táxi dog em Barão Geraldo, Campinas. Agende pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+  /* Cores da marca (site antigo do Pet Shop Rhodia): laranja #E05B02, azul #1E73BE, céu #EDF8FF */
+  :root{
+    --laranja:#C24E00; --laranja-vivo:#E05B02; --laranja-claro:#FF9A52;
+    --azul:#1E73BE; --marinho:#12395F; --ceu:#EDF8FF;
+    --texto:#3d4a5c; --branco:#fff; --verde-wa:#25D366;
+    --raio:12px; --sombra:0 10px 30px rgba(18,57,95,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',system-ui,sans-serif;color:var(--texto);background:#fff;line-height:1.6;overflow-x:hidden}
+  h1,h2,h3,h4{font-family:'Roboto',sans-serif;color:var(--marinho);line-height:1.15;text-transform:uppercase}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
+  section{padding:80px 0}
+  .rotulo{display:inline-block;color:var(--laranja);font-weight:600;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+  .titulo{border-left:5px solid var(--laranja);padding-left:22px;margin-bottom:40px;max-width:640px}
+  .titulo h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+
+  /* Botões */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;padding:15px 28px;border-radius:8px;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:2px solid transparent;text-transform:uppercase;font-size:.92rem;letter-spacing:.03em}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-wa{background:var(--verde-wa);color:#fff;box-shadow:0 8px 22px rgba(37,211,102,.35)}
+  .btn-wa:hover{background:#1ebe5a}
+  .btn-contorno{border-color:#fff;color:#fff}
+  .btn-contorno:hover{background:rgba(255,255,255,.12)}
+  .btn-laranja{background:var(--laranja);color:#fff}
+  .btn-azul-contorno{border-color:var(--azul);color:var(--azul)}
+  .btn-azul-contorno:hover{background:var(--azul);color:#fff}
+
+  /* Topo */
+  .topbar{background:var(--marinho);color:#d6e6f5;font-size:.85rem}
+  .topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+  .topbar span{display:inline-flex;align-items:center;gap:6px}
+  .topbar i{color:var(--laranja-claro)}
+  header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 14px rgba(18,57,95,.08)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Roboto';font-weight:900;font-size:1.35rem;color:var(--marinho);text-transform:uppercase}
+  .logo i{color:var(--laranja);font-size:1.6rem}
+  .menu{display:flex;align-items:center;gap:28px;font-weight:500}
+  .menu a:not(.btn):hover{color:var(--laranja)}
+  .menu .btn{padding:11px 20px}
+  .burger{display:none;background:none;border:1px solid #d5dde6;border-radius:8px;width:46px;height:42px;font-size:1.5rem;color:var(--marinho);cursor:pointer}
+
+  /* HERO com fotos que se alternam */
+  .hero{position:relative;min-height:64vh;display:flex;align-items:center;overflow:hidden;color:#fff;padding:70px 0}
+  .slides{position:absolute;inset:0;z-index:0}
+  .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.07);
+         transition:opacity 1.6s ease, transform 7.5s ease-out}
+  .slide.ativo{opacity:1;transform:scale(1)}
+  .hero::after{content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(90deg,rgba(18,57,95,.92) 0%,rgba(18,57,95,.7) 45%,rgba(18,57,95,.25) 100%)}
+  .hero .wrap{position:relative;z-index:2}
+  .hero-txt{max-width:640px}
+  .selo{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--marinho);font-weight:600;font-size:.88rem;padding:7px 16px;border-radius:999px;margin-bottom:22px}
+  .selo i{color:var(--laranja)}
+  .hero h1{color:#fff;font-size:clamp(2.6rem,7vw,4.8rem);font-weight:900;margin-bottom:14px}
+  .hero h1 span{color:var(--laranja-claro)}
+  .hero h2{color:#fff;font-size:clamp(1.2rem,2.6vw,1.7rem);margin-bottom:16px}
+  .hero p{font-size:1.1rem;color:#e6eef7;margin-bottom:32px;max-width:540px}
+  .hero-botoes{display:flex;flex-wrap:wrap;gap:14px}
+  .pontos{position:absolute;z-index:2;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+  .pontos button{width:34px;height:5px;border-radius:3px;border:0;background:rgba(255,255,255,.4);cursor:pointer;transition:background .3s}
+  .pontos button.ativo{background:var(--laranja-claro)}
+
+  /* Sobre */
+  .sobre-grid{display:grid;gap:48px;align-items:center}
+  .sobre-foto{border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra);aspect-ratio:4/3}
+  .sobre-foto img{width:100%;height:100%;object-fit:cover}
+  .sobre h4{font-family:'Poppins';text-transform:none;font-weight:500;font-size:1.2rem;color:var(--texto);margin-bottom:22px}
+  .abas{background:var(--ceu);border-radius:var(--raio);padding:22px}
+  .abas-botoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+  .abas-botoes button{font-family:'Poppins';font-weight:600;text-transform:uppercase;font-size:.85rem;padding:12px;border:0;border-radius:8px;background:#fff;color:var(--marinho);cursor:pointer}
+  .abas-botoes button.ativo{background:var(--laranja);color:#fff}
+  .aba{display:none}.aba.ativo{display:block}
+
+  /* Serviços */
+  .servicos{background:linear-gradient(#fff,var(--ceu))}
+  .cards{display:grid;gap:22px}
+  .card{background:#fff;border-radius:var(--raio);padding:28px;border-top:4px solid var(--azul);box-shadow:var(--sombra);display:flex;gap:20px;transition:transform .25s}
+  .card:hover{transform:translateY(-4px)}
+  .card .ic{flex-shrink:0;width:64px;height:64px;border-radius:14px;background:var(--ceu);color:var(--laranja);display:grid;place-items:center;font-size:1.9rem}
+  .card h3{font-size:1.15rem;margin-bottom:8px}
+  .card p{margin-bottom:12px}
+  .card .link{color:var(--laranja);font-weight:600;text-transform:uppercase;font-size:.85rem;display:inline-flex;gap:6px;align-items:center}
+  .card .link:hover{gap:12px}
+  .card.destaque{background:var(--marinho);color:#d6e6f5;border-top-color:var(--laranja-vivo)}
+  .card.destaque h3{color:#fff}
+  .card.destaque .ic{background:rgba(255,255,255,.1);color:var(--laranja-claro)}
+  .card.destaque .link{color:var(--laranja-claro)}
+  .etiqueta{display:inline-block;background:var(--laranja-vivo);color:#fff;font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:4px;text-transform:uppercase;margin-bottom:10px}
+
+  /* Banho móvel */
+  .movel{position:relative;color:#fff;background:url(https://images.unsplash.com/photo-1581887936036-3f4f7f0b6679?auto=format&fit=crop&w=1600&q=70) center/cover no-repeat}
+  .movel::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,57,95,.94),rgba(18,57,95,.7) 60%,rgba(18,57,95,.35))}
+  .movel .wrap{position:relative}
+  .movel .titulo{border-color:var(--laranja-claro)}
+  .movel .rotulo{color:var(--laranja-claro)}
+  .movel h2{color:#fff}
+  .movel ul{list-style:none;margin-bottom:30px;max-width:560px}
+  .movel li{display:flex;gap:10px;margin-bottom:12px;font-size:1.05rem}
+  .movel li i{color:var(--laranja-claro);font-size:1.2rem}
+
+  /* Passos */
+  .passos{display:grid;gap:22px}
+  .passo{background:var(--ceu);border-radius:var(--raio);padding:26px;display:flex;gap:18px;align-items:flex-start}
+  .num{flex-shrink:0;width:52px;height:52px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font-family:'Roboto';font-weight:900;font-size:1.4rem}
+  .passo h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* Contato */
+  .contato-grid{display:grid;gap:28px}
+  .info{background:var(--ceu);border-radius:var(--raio);padding:34px;display:flex;flex-direction:column;gap:14px}
+  .info p{display:flex;gap:12px}
+  .info i{color:var(--laranja);font-size:1.15rem}
+  .info .btn{width:100%}
+  .mapa{border-radius:var(--raio);overflow:hidden;min-height:360px;box-shadow:var(--sombra)}
+  .mapa iframe{width:100%;height:100%;min-height:360px;border:0}
+
+  /* Rodapé */
+  footer{background:var(--marinho);color:#b9cbe0;padding:50px 0 100px;font-size:.92rem}
+  .rod{display:grid;gap:28px}
+  footer h4{color:#fff;font-size:1rem;margin-bottom:14px}
+  footer a:hover{color:var(--laranja-claro)}
+  .redes{display:flex;gap:10px}
+  .redes a{width:42px;height:42px;border:1px solid rgba(255,255,255,.25);border-radius:8px;display:grid;place-items:center;font-size:1.1rem}
+  .copy{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .proto{font-size:.75rem;background:rgba(255,255,255,.08);padding:2px 10px;border-radius:4px}
+
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--verde-wa);color:#fff;display:grid;place-items:center;font-size:30px;box-shadow:0 8px 22px rgba(37,211,102,.45);transition:transform .2s}
+  .wa-float:hover{transform:scale(1.07)}
+
+  /* Animação ao rolar */
+  .surge{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .surge.visivel{opacity:1;transform:none}
+
+  @media (min-width:768px){
+    .cards,.passos{grid-template-columns:repeat(2,1fr)}
+    .rod{grid-template-columns:2fr 1fr 1fr}
+  }
+  @media (min-width:992px){
+    .sobre-grid{grid-template-columns:5fr 7fr}
+    .passos{grid-template-columns:repeat(3,1fr)}
+    .contato-grid{grid-template-columns:5fr 7fr}
+  }
+  @media (max-width:991.98px){
+    .burger{display:block}
+    .menu{position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;box-shadow:0 12px 20px rgba(18,57,95,.1);display:none}
+    .menu.aberto{display:flex}
+    .menu a:not(.btn){padding:12px 0;border-bottom:1px solid #eef2f6}
+    .menu .btn{margin-top:14px}
+    .topbar .end{display:none}
+    .hero{min-height:auto;padding:48px 0 70px;text-align:center}
+    .hero::after{background:rgba(18,57,95,.78)}
+    .hero-txt{margin:0 auto}
+    .hero p{margin-left:auto;margin-right:auto}
+    .hero-botoes{justify-content:center}
+    .movel::before{background:rgba(18,57,95,.85)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .slide{transition:opacity .6s}
+    .slide,.slide.ativo{transform:none}
+    .surge{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="end"><i class="bi bi-geo-alt-fill"></i>Estrada da Rhodia, 3434-B · Barão Geraldo</span>
+    <span><i class="bi bi-whatsapp"></i>(19) 99472-8458</span>
+    <span><i class="bi bi-telephone-fill"></i>(19) 3287-4309</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="logo"><i class="bi bi-shop"></i>Pet Shop Rhodia</a>
+    <button class="burger" aria-label="Abrir menu" aria-expanded="false"><i class="bi bi-list"></i></button>
+    <nav class="menu">
+      <a href="#sobre">O Pet Shop</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#movel">Banho Móvel</a>
+      <a href="#contato">Como chegar</a>
+      <a class="btn btn-laranja" href="https://wa.me/5519994728458?text=Ol%C3%A1!%20Quero%20agendar%20um%20banho%20para%20meu%20pet." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Agendar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO: as fotos aparecem e se afastam, uma depois da outra -->
+  <section id="inicio" class="hero">
+    <div class="slides" aria-hidden="true">
+      <div class="slide ativo" style="background-image:url(https://images.unsplash.com/photo-1672426637977-1c84fb473464?auto=format&fit=crop&w=1800&q=70)"></div>
+      <div class="slide" style="background-image:url(img/escovacao.png)"></div>
+    </div>
+    <div class="wrap">
+      <div class="hero-txt">
+        <span class="selo"><i class="bi bi-geo-alt-fill"></i>Barão Geraldo · Campinas</span>
+        <h1>Pet Shop <span>Rhodia</span></h1>
+        <h2>Banho e tosa na loja ou na porta da sua casa</h2>
+        <p>Se não der pra trazer seu pet até a Estrada da Rhodia, a nossa unidade móvel vai até você. E a ração a gente entrega.</p>
+        <div class="hero-botoes">
+          <a class="btn btn-wa" href="https://wa.me/5519994728458?text=Ol%C3%A1!%20Quero%20agendar%20um%20banho%20para%20meu%20pet." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Agendar pelo WhatsApp</a>
+          <a class="btn btn-contorno" href="#servicos">Ver serviços</a>
+        </div>
+      </div>
+    </div>
+    <div class="pontos" role="tablist" aria-label="Fotos">
+      <button class="ativo" aria-label="Foto 1"></button>
+      <button aria-label="Foto 2"></button>
+    </div>
+  </section>
+
+  <section id="sobre" class="sobre">
+    <div class="wrap sobre-grid">
+      <div class="sobre-foto surge">
+        <img src="https://images.unsplash.com/photo-1727510190155-51abda425a82?auto=format&fit=crop&w=1000&q=70" alt="Cachorro sendo secado depois do banho" loading="lazy">
+      </div>
+      <div class="surge">
+        <div class="titulo">
+          <span class="rotulo">O Pet Shop</span>
+          <h2>Venha conhecer o Pet Shop Rhodia</h2>
+        </div>
+        <h4>Ou, se preferir, a gente vai até você e o seu pet.</h4>
+        <div class="abas">
+          <div class="abas-botoes" role="tablist">
+            <button class="ativo" data-aba="loja" role="tab">Na loja</button>
+            <button data-aba="casa" role="tab">Na sua casa</button>
+          </div>
+          <p class="aba ativo" id="aba-loja">Aqui na loja você encontra ração e acessórios, e pode deixar seu pet para o banho e a tosa. Se não tiver como trazer, o táxi dog busca e leva de volta.</p>
+          <p class="aba" id="aba-casa">A unidade móvel para na frente da sua casa e o banho e a tosa acontecem ali mesmo. Pelo Disk Ração, a ração chega na sua porta (pergunte se atendemos o seu bairro).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos" class="servicos">
+    <div class="wrap">
+      <div class="titulo surge">
+        <span class="rotulo">Serviços</span>
+        <h2>O que a gente faz pelo seu pet</h2>
+      </div>
+      <div class="cards">
+        <article class="card surge">
+          <div class="ic"><i class="bi bi-droplet-half"></i></div>
+          <div>
+            <h3>Banho e tosa na loja</h3>
+            <p>Banho, tosa higiênica ou completa e hidratação. Você deixa seu pet aqui e busca na hora combinada.</p>
+            <a class="link" href="https://wa.me/5519994728458?text=Ol%C3%A1!%20Quero%20agendar%20banho%20e%20tosa%20na%20loja." target="_blank" rel="noopener">Agendar <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="card destaque surge">
+          <div class="ic"><i class="bi bi-truck"></i></div>
+          <div>
+            <span class="etiqueta">Atendimento em casa</span>
+            <h3>Banho e tosa móvel</h3>
+            <p>A unidade móvel vai até a sua porta. Costuma ser mais tranquilo para pet idoso ou que fica nervoso no carro.</p>
+            <a class="link" href="#movel">Como funciona <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="card surge">
+          <div class="ic"><i class="bi bi-bag-heart"></i></div>
+          <div>
+            <h3>Disk Ração e acessórios</h3>
+            <p>Você pede pelo WhatsApp e a ração chega em casa. Pergunte as condições e se entregamos no seu bairro.</p>
+            <a class="link" href="https://wa.me/5519994728458?text=Ol%C3%A1!%20Quero%20pedir%20ra%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir ração <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="card surge">
+          <div class="ic"><i class="bi bi-car-front"></i></div>
+          <div>
+            <h3>Táxi dog</h3>
+            <p>Quando você não consegue trazer, a gente busca seu pet e devolve depois do banho, em horário comercial.</p>
+            <a class="link" href="https://wa.me/5519994728458?text=Ol%C3%A1!%20Quero%20agendar%20o%20t%C3%A1xi%20dog." target="_blank" rel="noopener">Agendar <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="movel" class="movel">
+    <div class="wrap">
+      <div class="titulo surge">
+        <span class="rotulo">Banho e tosa móvel</span>
+        <h2>Mais comodidade pra você e seu pet</h2>
+      </div>
+      <ul class="surge">
+        <li><i class="bi bi-check2-circle"></i>Você não precisa sair de casa nem colocar o pet no carro.</li>
+        <li><i class="bi bi-check2-circle"></i>Pet idoso ou medroso costuma ficar mais calmo perto de casa.</li>
+      </ul>
+      <a class="btn btn-wa surge" href="https://wa.me/5519994728458?text=Ol%C3%A1!%20Quero%20ver%20os%20hor%C3%A1rios%20do%20banho%20e%20tosa%20m%C3%B3vel." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Ver horários da agenda</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="titulo surge">
+        <span class="rotulo">Como agendar</span>
+        <h2>É tudo pelo WhatsApp</h2>
+      </div>
+      <div class="passos">
+        <div class="passo surge"><div class="num">1</div><div><h3>Mande uma mensagem</h3><p>Conte o porte do seu pet e se prefere a loja ou o banho em casa.</p></div></div>
+        <div class="passo surge"><div class="num">2</div><div><h3>Combine o horário</h3><p>A gente responde com os horários livres da agenda.</p></div></div>
+        <div class="passo surge"><div class="num">3</div><div><h3>Busque ou receba</h3><p>Na loja, você busca na hora combinada. No banho móvel, ele nem sai de casa.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" style="padding-top:20px">
+    <div class="wrap">
+      <div class="titulo surge">
+        <span class="rotulo">Como chegar</span>
+        <h2>Estamos na Estrada da Rhodia</h2>
+      </div>
+      <div class="contato-grid">
+        <div class="info surge">
+          <p><i class="bi bi-geo-alt"></i>Estrada da Rhodia, 3434-B · Chácara Belvedere, Barão Geraldo · Campinas/SP</p>
+          <p><i class="bi bi-whatsapp"></i>(19) 99472-8458</p>
+          <p><i class="bi bi-telephone"></i>(19) 3287-4309</p>
+          <p><i class="bi bi-clock"></i>Horário comercial</p>
+          <p><i class="bi bi-instagram"></i><a href="https://www.instagram.com/petshoprhodia1/" target="_blank" rel="noopener">@petshoprhodia1</a></p>
+          <a class="btn btn-wa" href="https://wa.me/5519994728458" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Chamar no WhatsApp</a>
+          <a class="btn btn-azul-contorno" href="https://waze.com/ul/h6gyw29qz2" target="_blank" rel="noopener"><i class="bi bi-signpost-2"></i>Abrir no Waze</a>
+        </div>
+        <div class="mapa surge">
+          <iframe title="Mapa Pet Shop Rhodia" loading="lazy" src="https://maps.google.com/maps?q=Estrada%20da%20Rhodia%2C%203434%20Bar%C3%A3o%20Geraldo%20Campinas&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="rod">
+      <div>
+        <h4>Pet Shop Rhodia</h4>
+        <p>Banho e tosa na loja e em casa, ração, acessórios e táxi dog em Barão Geraldo, Campinas.</p>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <p><a href="#sobre">O Pet Shop</a><br><a href="#servicos">Serviços</a><br><a href="#movel">Banho Móvel</a><br><a href="#contato">Como chegar</a></p>
+      </div>
+      <div>
+        <h4>Siga a gente</h4>
+        <div class="redes">
+          <a href="https://www.instagram.com/petshoprhodia1/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://www.facebook.com/petshoprhodia1/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://wa.me/5519994728458" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© Pet Shop Rhodia. Todos os direitos reservados.</span>
+      <span class="proto">Protótipo de demonstração</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5519994728458?text=Ol%C3%A1!%20Quero%20agendar%20um%20banho%20para%20meu%20pet." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+
+<script>
+  // Fotos do topo: cada uma aparece grande e se afasta devagar; depois entra a outra
+  (function(){
+    var slides = document.querySelectorAll('.slide');
+    var pontos = document.querySelectorAll('.pontos button');
+    var atual = 0, timer;
+    function mostrar(i){
+      slides[atual].classList.remove('ativo'); pontos[atual].classList.remove('ativo');
+      atual = i;
+      slides[atual].classList.add('ativo'); pontos[atual].classList.add('ativo');
+    }
+    function proximo(){ mostrar((atual + 1) % slides.length); }
+    function iniciar(){ clearInterval(timer); timer = setInterval(proximo, 6500); }
+    pontos.forEach(function(p, i){ p.addEventListener('click', function(){ mostrar(i); iniciar(); }); });
+    iniciar();
+  })();
+
+  // Menu no celular
+  var burger = document.querySelector('.burger'), menu = document.querySelector('.menu');
+  burger.addEventListener('click', function(){
+    var aberto = menu.classList.toggle('aberto');
+    burger.setAttribute('aria-expanded', aberto);
+  });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ menu.classList.remove('aberto'); }); });
+
+  // Abas "Na loja" / "Na sua casa"
+  document.querySelectorAll('.abas-botoes button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.abas-botoes button, .aba').forEach(function(x){ x.classList.remove('ativo'); });
+      b.classList.add('ativo');
+      document.getElementById('aba-' + b.dataset.aba).classList.add('ativo');
+    });
+  });
+
+  // Blocos aparecem suavemente ao rolar a página
+  var io = new IntersectionObserver(function(entradas){
+    entradas.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('visivel'); io.unobserve(e.target); } });
+  }, {threshold: .12});
+  document.querySelectorAll('.surge').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
